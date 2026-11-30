@@ -324,12 +324,12 @@ const PAGES = [
   {
     source: 'mcp-desktop-setup.md',
     out: 'mcp-desktop-setup.html',
-    title: 'Connecting Claude Desktop via Claude Code — Everpure',
-    description: 'Installing the Everpure MCP server in Claude Desktop when custom-MCP install is disabled in the UI.',
-    eyebrow: 'Content Intelligence &middot; MCP Setup',
-    h1: 'Connecting Claude Desktop via Claude Code',
-    subtitle: 'For admin-managed machines where the custom-MCP install UI is disabled.',
-    metaLabel: 'MCP Setup',
+    title: 'Install the Everpure Intelligence Extension for Claude Desktop — Everpure',
+    description: 'Two steps: get your personal API key, then download and double-click the Everpure Intelligence extension for Claude Desktop.',
+    eyebrow: 'Content Intelligence &middot; Claude Desktop',
+    h1: 'Install the Everpure Intelligence Extension for Claude Desktop',
+    subtitle: 'Get your API key, then download and double-click. No settings or terminal needed.',
+    metaLabel: 'Desktop Extension',
     sourceLabel: 'mcp-desktop-setup.md',
   },
 ]
