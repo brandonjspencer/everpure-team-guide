@@ -593,7 +593,9 @@ curl -s -X POST "$BASE/v1/public/artifacts/search" \
 
 **What comes back** — each result carries only: `id`, `url`, `title`, `description`,
 `artifactType`, `publishedAt`, `ageBucket`, `buyingStages`, `targetAudience`, `technicalDepth`,
-`products`, `solutions`, `industries`, `topics`, `jobsToBeDone`. It does **not** carry traffic
+`products`, `solutions`, `industries`, `topics`, `jobsToBeDone`, and (search, `read_artifact` and
+`find_similar`) `journeyPhases` and `primaryPhase`, the buying phases the piece serves and the one it serves most
+(`null` until ranked). It does **not** carry traffic
 numbers, sales-trigger copy, brand status, buyer personas, channels, cloaked tags, page text or
 embeddings. Only **public-tier** content is ever returned; that is forced on the server.
 
