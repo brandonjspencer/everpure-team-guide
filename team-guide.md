@@ -148,8 +148,35 @@ Related single-artifact reads:
 - `GET /artifacts/:id` — the full intelligence record (classification, JTBD block, surfacing
   signals, journey hints, brand status)
 - `GET /artifacts/:id/summary` — the lightweight card projection
+- `GET /artifacts/:id/page` — the piece rebuilt as a structured reading page: quotes with their
+  attribution (`quote` blocks with `who`), figures (`figures` blocks: `value`, `label`, `note`), claim
+  lists (`items`) and sections, every quoted word checked against the piece's text. Add
+  `?format=markdown` to get the same page as Markdown (`text/markdown`) instead of block JSON. It
+  works for every type, PDFs included: 513 case studies have one (490 with quotes, 316 with figures).
+  The block types and the whose-words rules are the same as the public page in §2.10; 404 when a
+  piece has no page yet or its page was rejected in review.
 - `GET /artifacts/:id/similar` — semantically nearest neighbours
 - `GET /artifacts/random?type=…` — a random live artifact (handy for exploring)
+
+**Customer story parts (`storyFacts`).** `GET /artifacts` and `GET /artifacts/:id` carry
+`storyFacts` on everpuredata.com customer story pages (`/customers/<name>.html`), read from the
+page's own markup, so every field is exactly as published; it is `null` for everything else.
+
+- `resultsTiles`: the results tiles, `[{label, value, description}]`, e.g. `Fault Levels` / `Zero` /
+  `in production environments`. `value` is `null` where a tile shows an icon instead of a figure.
+- `quotes`: customer quotes, `[{text, name, title}]`, without the quotation marks. Partner promos
+  that use the same callout, and the "More stories like this" carousel of other customers' quotes,
+  are left out. `name` is `null` on anonymized stories.
+- `challenges`, `results`, `summary`: the story's summary paragraphs, where it has them.
+- `resultClaims`: the older story layout's Results bullets, grouped under their headings,
+  `[{heading, claims}]`, e.g. `Business Transformation` → `Maximizes investment with 30% lower TCO…`.
+- `siteTags`: the page's own `products`, `solutions`, `industries`, `locations` and `useCases`.
+- `layout`: `summary` (the newer story layout) or `sections` (the older one).
+
+Coverage (2026-11-30): 274 of the 280 live customer stories, with 295 results tiles on 92 of them,
+387 quotes on 270 and 1,013 results claims on 176. The newer layout has the tiles; the older one has
+the grouped claims. The field is refreshed whenever a story is re-crawled. Case-study PDFs don't
+have it: use `GET /artifacts/:id/page`, whose quotes and figures cover them.
 
 ### 2.2 Search — `POST /artifacts/search`
 
@@ -382,6 +409,11 @@ Committee-persona coverage, current buying-committee taxonomy (§2.1):
 - `GET /taxonomy/stage-crosswalk` — the canonical translation between the three stage
   vocabularies (buying-process phases ↔ JTBD timeline ↔ funnel stages), each phase with its
   dominant forces. Use it whenever an ask arrives in one dialect and your filter needs another.
+  `definitions` gives the definition of every phase (`definitions.phases`, with a `boundary` note
+  against its neighbours where one exists) and every funnel stage (`definitions.buyingStages`, with
+  `typicalContent` and, where needed, `boundary`): the same text the classifier assigns them with.
+  The phases follow Warren and Susie's buyer journey framework, built on Gartner's buying jobs,
+  with `purchase` added; the funnel stages are our own model.
 - `GET /taxonomy/persona-reference` — full behavioral detail (roles, priorities, decision
   criteria, messaging do/don't) for each of the 9 `committeePersona` values.
 - The 18-job JTBD catalog: [jtbd-catalog.md](./jtbd-catalog.html)
