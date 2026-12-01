@@ -427,9 +427,18 @@ Committee-persona coverage, current buying-committee taxonomy (§2.1):
   industry". 2,386 artifacts carry it alone, 540 carry it beside a specific industry (the specific
   one is the meaningful tag), and 722 carry no industry at all. Treating it as "no industry" is
   right.
-- **Solutions are only partly nested.** 14 of the 47 have a `parentSlug` (for example
+- **A child tag brings its parent.** Since 2026-12-01 a piece tagged with a child is tagged with its
+  parent too (and the parent's parent): SQL Server, Oracle and SAP HANA pieces are `database-workloads`
+  pieces, VMware and Nutanix pieces are `virtualization` pieces, `flasharray-x` pieces are `flasharray`
+  pieces. So `?solution=database-workloads` (or a count of Databases) includes every engine. One
+  exception: the Purity features `safemode`, `activecluster` and `activedr` keep their parent link but
+  don't add `purity` (or `purity-fa`), since most pieces naming them are ransomware or resilience
+  stories rather than Purity content; that's open for product marketing to decide. The
+  classifier, a reviewer's edit and a triage decision all add the parent; pieces from before then
+  were filled in by the same rule.
+- **Solutions are only partly nested.** 16 of the 48 have a `parentSlug` (for example
   `ai-factory` → `artificial-intelligence`, `oracle-database` → `database-workloads`,
-  `hybrid-cloud` → `cloud`, `nutanix` → `virtualization`); the other 33 stand alone. A plan to
+  `hybrid-cloud` → `cloud`, `vmware` and `nutanix` → `virtualization`); the other 32 stand alone. A plan to
   match the site's `/solutions/` tree (AI, Cyber Resilience, Virtualization, Databases,
   Application Development, Cloud, HPC as the parents, with the rest moved to a themes list) is
   approved but not done yet. Expect slugs to move when it lands; old slugs will keep working as
