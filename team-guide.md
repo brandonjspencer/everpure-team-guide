@@ -568,7 +568,7 @@ the path** — every response is a database or reference-document lookup, so it 
 | — | `GET /v1/public/partners/program` | The partner program, for companies that want to become partners. See below. |
 | `find_events` | `GET /v1/public/events?topics=&products=&limit=` | Upcoming Everpure events and live webinars, dated from their own pages; with topics or products, the ones that fit. See below. |
 | — | `GET /v1/public/events/accelerate` | Pure Accelerate, the flagship event: its latest edition, its pages and highlights. See below. |
-| `find_customer_stories` | `GET /v1/public/customers?industry=&q=&limit=` | **Off unless `PUBLIC_CUSTOMERS_ENABLED` is also set** (whether customer names go to outside agents is still an open decision). See below. |
+| `find_customer_stories` | `GET /v1/public/customers?industry=&product=&q=&limit=` | **Off unless `PUBLIC_CUSTOMERS_ENABLED` is also set** (whether customer names go to outside agents is still an open decision). See below. |
 
 The reference documents are deliberately **trimmed views**: no changelog notes, no internal
 file paths, no buyer-psychology fields (forces, personas, emotional/social dimensions), and
@@ -678,7 +678,10 @@ your stay, sponsors), and `highlights` are up to six highlight reels, recaps and
 **Customer stories** (`GET /v1/public/customers`) lists named customers that public stories feature,
 newest story first:
 
-- **Filters:** `industry` and `q` (part of a name or alias), with `limit` 1–10, default 5.
+- **Filters:** `industry`, `product` and `q` (part of a name or alias), with `limit` 1–10, default 5.
+  `industry` and `product` take a slug or an everyday word, resolved as search resolves them
+  (`credit union` → `financial-services`, `Evergreen//One` → `evergreen-one`). With `product`, only
+  customers with a story tagged with it come back, and their counts and stories are those stories.
 - **Each customer:** `slug`, `name`, `industry`, `storyCount`, `latestStoryAt`, and up to three
   `stories` (id, title, URL, type, date). A story's `id` works with `read_artifact`.
 - **Counts:** only public, retrievable stories count, and excluded pages are left out. Mention counts
