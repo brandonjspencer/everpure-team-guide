@@ -324,12 +324,12 @@ const PAGES = [
   {
     source: 'mcp-desktop-setup.md',
     out: 'mcp-desktop-setup.html',
-    title: 'Install the Everpure Intelligence Extension for Claude Desktop — Everpure',
-    description: 'Two steps: get your personal API key, then download and double-click the Everpure Intelligence extension for Claude Desktop.',
-    eyebrow: 'Content Intelligence &middot; Claude Desktop',
-    h1: 'Install the Everpure Intelligence Extension for Claude Desktop',
-    subtitle: 'Get your API key, then download and double-click. No settings or terminal needed.',
-    metaLabel: 'Desktop Extension',
+    title: 'Install the Everpure Intelligence Plugin for Claude — Everpure',
+    description: 'Four steps: get your personal API key, give Claude the key, add the Everpure Intelligence plugin, and check it works.',
+    eyebrow: 'Content Intelligence &middot; Claude',
+    h1: 'Install the Everpure Intelligence Plugin for Claude',
+    subtitle: 'Get your API key, set it once, add the plugin, and ask your first question.',
+    metaLabel: 'Claude Plugin',
     sourceLabel: 'mcp-desktop-setup.md',
   },
 ]
